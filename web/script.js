@@ -36,11 +36,14 @@ function showGift(gift) {
     image.addEventListener("click", function () {
         readGift.src = gift.emoji_url;
         readMessage.textContent = gift.message;
-        readName.textContent = "from " + gift.name;
+        if (gift.name) {
+            readName.textContent = "from " + gift.name;
+        }
         readBox.showModal();
     });
 
-    tree.appendChild(image);}
+    tree.appendChild(image);
+}
 
 
 notebook.on("child_added", function (snapshot) {
