@@ -36,7 +36,7 @@ function showGift(gift) {
     image.addEventListener("click", function () {
         readGift.src = gift.emoji_url;
         readMessage.textContent = gift.message;
-        // readName.textContent = "from " + gift.name;
+        readName.textContent = "from " + gift.name;
         readBox.showModal();
     });
 

@@ -27,7 +27,7 @@ const emoji = await app.client.emoji.list();
             user: command.user_id
         });
 
-        let user = userObj.user?.real_name;
+        let user = userObj.user?.real_name || "";
 
         // app.logger.info(command)
         let emojiId = command["text"].split(" ")[0];
@@ -46,11 +46,20 @@ const emoji = await app.client.emoji.list();
                 text: "Must include a message!",
                 response_type: "ephemeral"
             })
+            return;
         }
         emojiId = emojiId.replaceAll(":", "")
-        app.logger.info(emoji.emoji?.[emojiId]);
+        const emojiUrl = lookupEmoji(emojiId);
+        if (!emojiUrl) {
+            await respond({
+                text: `I couldn't find the emoji :${emojiId}:`,
+                response_type: "ephemeral"
+            });
+            return;
+        }
+
         app.logger.info(message)
-        sendMessage(emojiId, message);
+        await sendMessage(emojiId, message, user);
         await respond({
             text: `<@${command.user_id}> added :${emojiId}: ${message} to the tree`,
             response_type: "in_channel"

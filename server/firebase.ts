@@ -17,13 +17,19 @@ initializeApp({
 
 const db = getDatabase();
 
-export async function sendMessage(emoji: string, message: string) {
+export async function sendMessage(emoji: string, message: string, name: string) {
     const ref = db.ref('messages');
+    const emojiUrl = lookupEmoji(emoji);
+
+    if (!emojiUrl) {
+        throw new Error(`Cannot save message: unknown Slack emoji "${emoji}"`);
+    }
 
     // Write data to your Realtime Database
     await ref.push({
         emoji: emoji,
-        emoji_url: lookupEmoji(emoji),
+        emoji_url: emojiUrl,
+        name: name,
         message: message
     });
 
