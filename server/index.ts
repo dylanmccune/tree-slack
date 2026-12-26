@@ -65,7 +65,7 @@ const emoji = await app.client.emoji.list();
             response_type: "in_channel"
         });
     });
-    await app.start(process.env.PORT || 3000)
+    await app.start(process.env.PORT || 3300)
 
     app.logger.info("running!")
 })()
