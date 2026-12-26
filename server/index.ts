@@ -16,7 +16,7 @@ const emoji = await app.client.emoji.list();
     // app.logger.info(emoji);
     app.event('member_joined_channel', async ({ event, say }) => {
         if (event.channel === process.env.CHANNEL_ID) {
-            await say(`hi <@${event.user}>!`)
+            await say(`hi <@${event.user}>! Hacky holidays! (What's that you say? the holidays are over? well too bad because IT'S ALWAY THE HOLIDAYS!!!)`)
         }
     })
     app.command('/tree', async ({ command, ack, respond }) => {
