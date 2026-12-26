@@ -1,5 +1,6 @@
 import { initializeApp, cert } from 'firebase-admin/app';
 import { getDatabase } from 'firebase-admin/database';
+import { lookupEmoji } from './index.js';
 
 // Import your service account key file
 import serviceAccount from '../serviceAccountKey.json' with { type: 'json' };
@@ -16,19 +17,17 @@ initializeApp({
 
 const db = getDatabase();
 
-async function run() {
+export async function sendMessage(emoji: string, message: string) {
     const ref = db.ref('messages');
 
     // Write data to your Realtime Database
     await ref.push({
-        emoji: "christmasparrot",
-        emoji_url: "https://emoji.slack-edge.com/T09V59WQY1E/christmasparrot/11bcffbb10a78907.gif",
-        message: "merry christmas!"
+        emoji: emoji,
+        emoji_url: lookupEmoji(emoji),
+        message: message
     });
 
     // Read data
     const snapshot = await ref.once('value');
     console.log('Retrieved data:', snapshot.val());
 }
-
-run().catch(console.error);
